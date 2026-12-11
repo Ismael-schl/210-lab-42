@@ -140,7 +140,13 @@ int main() {
                 secElapsed += (songs[curr].seconds);
                 listenq.pop();
                 cout << songs[curr].name << endl;
-                cout << "Songs left in queue: " << listenq.size() << endl;
+                if (!listenq.empty()) {
+                   cout << "The next song in the queue is: " << songs[listenq.front()].name << ". ";
+                } 
+                else {
+                    cout << "The queue is empty. ";
+                }
+                cout << "Number of songs left in queue: " << listenq.size() << endl;
                 cout << "To add another song to the queue, press 1. Otherwise, enter 0.\n";
                 int add = 0;
                 cin >> add;
