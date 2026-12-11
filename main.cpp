@@ -54,7 +54,8 @@ int main() {
 
     //stack to hold last listened-to song
     stack<song> Songs;
-    int timeElapsed = 0;
+    int minElapsed = 0;
+    int secElapsed = 0;
 
     //main menu functionality in main
     int choice = 0;
@@ -111,7 +112,9 @@ int main() {
             }
             case 4: {
                 if (!Songs.empty()) {
-                    cout << "You last listened to: " << Songs.top().name << " (" << Songs.top().minutes << ":" << Songs.top().seconds << ")" << endl ;
+                    cout << "You last listened to: " << Songs.top().name << " (" << Songs.top().minutes << " minutes and " << Songs.top().seconds << " seconds)" << endl ;
+                    cout << "In total, you listened to music for a total of " << minElapsed + (secElapsed/60) << " minutes and " << secElapsed%60 << " seconds.\n" << endl;
+                
                 }
                 else {
                     cout << "You haven't listened to any songs yet!" << endl;
@@ -133,8 +136,8 @@ int main() {
                 }
                 int curr = listenq.front();
                 Songs.push(songs[listenq.front()]);
-                timeElapsed += (songs[curr].minutes);
-                timeElapsed += (songs[curr].minutes);
+                minElapsed += (songs[curr].minutes);
+                secElapsed += (songs[curr].seconds);
                 listenq.pop();
                 cout << songs[curr].name << endl;
                 cout << "Songs left in queue: " << listenq.size() << endl;
