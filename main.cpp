@@ -7,6 +7,7 @@
 #include <vector>
 #include <cstdlib>
 #include <ctime>
+#include <stack>
 
 using namespace std;
 
@@ -26,7 +27,7 @@ int main_menu() {
     //Engine loop
     while (true) {
         cout << "*** HadiStream: C++ Song Manager! ***" << endl;
-        cout << "[1] Display song database" << endl << "[2] Create a new playlist" << endl <<  "[3] Display current playlists" << endl << "[4] Display last listened" << endl << "[5] Listen to a song" << endl << "[6] Exit" << endl;
+        cout << "[1] Display song database" << endl << "[2] Create a new playlist" << endl <<  "[3] Display current playlists" << endl << "[4] Display last listened & total time elapsed" << endl << "[5] Listen to a song" << endl << "[6] Exit" << endl;
         cout << "Choice --> ";
         cin >> choice;
         if (choice == 1 || choice == 2 || choice == 3 || choice == 4 || choice == 5 || choice == 6) {
@@ -50,6 +51,10 @@ int main() {
 
     //queue to hold 10 random songs initially and go from there
     queue<int> listenq;
+
+    //stack to hold last listened-to song
+    stack<song> Songs;
+    int timeElapsed = 0;
 
     //main menu functionality in main
     int choice = 0;
@@ -105,7 +110,12 @@ int main() {
                 break;
             }
             case 4: {
-                cout << "Coming soon!\n";
+                if (!Songs.empty()) {
+                    cout << "You last listened to: " << Songs.top().name << " (" << Songs.top().minutes << ":" << Songs.top().seconds << ")" << endl ;
+                }
+                else {
+                    cout << "You haven't listened to any songs yet!" << endl;
+                }
                 break;
             }
             case 5: {
@@ -122,6 +132,9 @@ int main() {
                     }
                 }
                 int curr = listenq.front();
+                Songs.push(songs[listenq.front()]);
+                timeElapsed += (songs[curr].minutes);
+                timeElapsed += (songs[curr].minutes);
                 listenq.pop();
                 cout << songs[curr].name << endl;
                 cout << "Songs left in queue: " << listenq.size() << endl;
